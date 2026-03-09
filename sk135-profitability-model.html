@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SK135SR-7 Profitability Model | Keevs Construction</title>
+<style>
+:root{--copper:#C06534;--taupe:#AFA795;--bg:#1A1A1A;--card:#232323;--border:#333;--green:#6dbf6d;--red:#e05555}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);font-family:Calibri,Segoe UI,sans-serif;color:#ccc;padding:16px;min-height:100vh}
+.wrap{max-width:960px;margin:0 auto}
+.hdr{border-bottom:2px solid var(--copper);padding-bottom:14px;margin-bottom:20px;display:flex;align-items:center;gap:10px}
+.hdr-bar{width:6px;height:30px;background:var(--copper);border-radius:2px;flex-shrink:0}
+.hdr h1{color:#fff;font-size:20px;font-weight:800;letter-spacing:-0.5px}
+.hdr p{color:var(--taupe);font-size:11px;margin-top:2px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:20px}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px 16px}
+.stat.accent{background:linear-gradient(135deg,rgba(192,101,52,.13),rgba(192,101,52,.03));border-color:rgba(192,101,52,.27)}
+.stat-label{color:var(--taupe);font-size:10px;text-transform:uppercase;letter-spacing:1px;margin-bottom:5px}
+.stat-val{font-size:20px;font-weight:800;color:#fff}
+.stat-val.accent{color:var(--copper)}
+.stat-val.neg{color:var(--red)}
+.stat-val.pos{color:var(--green)}
+.stat-sub{color:#666;font-size:10px;margin-top:3px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px}
+.card-title{color:var(--copper);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;margin-bottom:16px}
+.slider-group{margin-bottom:16px}
+.slider-head{display:flex;justify-content:space-between;margin-bottom:5px}
+.slider-label{color:var(--taupe);font-size:12px}
+.slider-val{color:#fff;font-size:13px;font-weight:700}
+.slider-track{position:relative;height:5px;background:#444;border-radius:3px}
+.slider-fill{position:absolute;left:0;top:0;height:5px;border-radius:3px;background:linear-gradient(90deg,var(--copper),#e0885a)}
+input[type=range]{position:absolute;top:-9px;left:0;width:100%;height:22px;-webkit-appearance:none;appearance:none;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--copper);border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--copper);border:2px solid #fff}
+.slider-range{display:flex;justify-content:space-between;margin-top:2px}
+.slider-range span{color:#555;font-size:10px}
+.bar-row{margin-bottom:9px}
+.bar-head{display:flex;justify-content:space-between;margin-bottom:2px}
+.bar-name{color:var(--taupe);font-size:11px}
+.bar-val{color:#bbb;font-size:11px;font-weight:600}
+.bar-track{height:7px;background:#333;border-radius:4px;overflow:hidden}
+.bar-fill{height:7px;border-radius:4px;transition:width .3s ease}
+.divider{border-top:1px solid var(--border);margin:14px 0;padding-top:12px}
+.row-flex{display:flex;justify-content:space-between;margin-bottom:8px}
+.margin-big{font-size:18px;font-weight:800}
+.gauge-wrap{margin-top:16px;background:#1a1a1a;border-radius:8px;padding:12px}
+.gauge-label{color:#777;font-size:10px;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px}
+.gauge-track{height:10px;background:#333;border-radius:5px;overflow:hidden}
+.gauge-fill{height:10px;border-radius:5px;transition:width .3s ease}
+.gauge-range{display:flex;justify-content:space-between;margin-top:3px}
+.gauge-range span{font-size:10px;color:#555}
+.gauge-pct{font-size:11px;font-weight:700}
+table{width:100%;border-collapse:collapse}
+th{padding:8px 12px;color:var(--taupe);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;text-align:right;border-bottom:2px solid rgba(192,101,52,.27)}
+th:first-child{text-align:left}
+td{padding:9px 12px;font-size:12px;text-align:right;border-bottom:1px solid #2a2a2a}
+td:first-child{text-align:left}
+tr.hl{background:rgba(192,101,52,.08)}
+tr.hl td:first-child{color:var(--copper);font-weight:700}
+.footer{margin-top:16px;padding:12px 0;border-top:1px solid #333;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.footer span{color:#444;font-size:10px}
+.tbl-note{color:#555;font-size:10px;margin-top:10px;font-style:italic}
+.overflow-x{overflow-x:auto}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hdr">
+    <div class="hdr-bar"></div>
+    <div>
+      <h1>SK135SR-7 Profitability Model</h1>
+      <p>Kobelco SK135SR-7 &bull; $214,000 ex GST &bull; Gato Sales Q012938</p>
+    </div>
+  </div>
+
+  <div class="stats" id="stats"></div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="card-title">Variables</div>
+      <div id="sliders"></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Cost Breakdown (per hour)</div>
+      <div id="bars"></div>
+      <div class="divider"></div>
+      <div id="summary"></div>
+      <div class="gauge-wrap">
+        <div class="gauge-label">Margin Gauge</div>
+        <div class="gauge-track"><div class="gauge-fill" id="gauge"></div></div>
+        <div class="gauge-range"><span>0%</span><span class="gauge-pct" id="gauge-pct"></span><span>50%+</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card overflow-x">
+    <div class="card-title" id="tbl-title"></div>
+    <table>
+      <thead><tr><th>Utilisation</th><th>Cost/hr</th><th>Revenue/hr</th><th>Margin/hr</th><th>Annual Profit</th><th>Margin %</th></tr></thead>
+      <tbody id="tbl-body"></tbody>
+    </table>
+    <div class="tbl-note">Highlighted row matches your selected utilisation. All figures ex GST.</div>
+  </div>
+
+  <div class="footer">
+    <span>Keevs Construction &bull; Equipment Acquisition Analysis</span>
+    <span>Based on Gato Sales Quote Q012938 &bull; 9 March 2026</span>
+  </div>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+const fmt = v => '$' + v.toFixed(2);
+const fmtK = v => '$' + (v/1000).toFixed(1) + 'k';
+
+const sliders = [
+  {id:'chargeOut',label:'Charge-Out Rate (wet)',min:120,max:250,step:1,val:180,pre:'$',suf:'/hr'},
+  {id:'annualHours',label:'Annual Utilisation',min:500,max:2500,step:50,val:1500,pre:'',suf:' hrs'},
+  {id:'fuelRate',label:'Fuel Burn',min:6,max:14,step:0.5,val:9,pre:'',suf:' L/hr'},
+  {id:'dieselPrice',label:'Diesel Price',min:1.40,max:2.80,step:0.05,val:1.80,pre:'$',suf:'/L'},
+  {id:'operatorLoaded',label:'Operator (loaded)',min:40,max:85,step:1,val:60,pre:'$',suf:'/hr'},
+  {id:'maintenanceYr',label:'Annual Maintenance',min:5000,max:30000,step:500,val:14000,pre:'$',suf:''},
+  {id:'insuranceYr',label:'Annual Insurance',min:2000,max:8000,step:250,val:4500,pre:'$',suf:''},
+  {id:'wearOther',label:'Wear & Other',min:3,max:15,step:0.1,val:7.70,pre:'$',suf:'/hr'},
+];
+
+const monthlyRepayment = 4300;
+const scenarios = [800,1000,1200,1500,1800,2000];
+const barColors = ['#7aa3cc','#C06534','#d4a55a','#8bc28b','#AFA795','#b088b0'];
+const barLabels = ['Operator','Finance','Fuel','Maintenance','Wear & Other','Insurance'];
+
+let vals = {};
+sliders.forEach(s => vals[s.id] = s.val);
+
+function buildSliders(){
+  let h = '';
+  sliders.forEach(s => {
+    h += `<div class="slider-group"><div class="slider-head"><span class="slider-label">${s.label}</span><span class="slider-val" id="sv-${s.id}"></span></div><div class="slider-track"><div class="slider-fill" id="sf-${s.id}"></div><input type="range" min="${s.min}" max="${s.max}" step="${s.step}" value="${s.val}" data-id="${s.id}" oninput="onSlide(this)"></div><div class="slider-range"><span>${s.pre}${s.min}${s.suf}</span><span>${s.pre}${s.max}${s.suf}</span></div></div>`;
+  });
+  $('#sliders').innerHTML = h;
+}
+
+function onSlide(el){
+  vals[el.dataset.id] = parseFloat(el.value);
+  update();
+}
+
+function update(){
+  const v = vals;
+  const fuel = v.fuelRate * v.dieselPrice;
+  const finance = (monthlyRepayment * 12) / v.annualHours;
+  const maint = v.maintenanceYr / v.annualHours;
+  const ins = v.insuranceYr / v.annualHours;
+  const totalWet = fuel + v.operatorLoaded + finance + maint + ins + v.wearOther;
+  const totalDry = fuel + finance + maint + ins + v.wearOther;
+  const margin = v.chargeOut - totalWet;
+  const annualProfit = margin * v.annualHours;
+  const marginPct = (margin / v.chargeOut) * 100;
+  const breakEven = (monthlyRepayment*12 + v.maintenanceYr + v.insuranceYr + v.wearOther*v.annualHours) / (v.chargeOut - fuel - v.operatorLoaded);
+
+  // Update slider displays
+  sliders.forEach(s => {
+    const val = vals[s.id];
+    const display = s.step < 1 ? val.toFixed(2) : val;
+    $(`#sv-${s.id}`).textContent = s.pre + display + s.suf;
+    const pct = ((val - s.min) / (s.max - s.min)) * 100;
+    $(`#sf-${s.id}`).style.width = pct + '%';
+  });
+
+  // Stats
+  const mc = margin >= 0 ? 'pos' : 'neg';
+  const pc = annualProfit >= 0 ? 'pos' : 'neg';
+  $('#stats').innerHTML = `
+    <div class="stat"><div class="stat-label">Total Cost (Wet)</div><div class="stat-val">${fmt(totalWet)}/hr</div><div class="stat-sub">Dry: ${fmt(totalDry)}/hr</div></div>
+    <div class="stat accent"><div class="stat-label">Margin per Hour</div><div class="stat-val ${mc}">${fmt(margin)}</div><div class="stat-sub">${marginPct.toFixed(1)}% margin</div></div>
+    <div class="stat"><div class="stat-label">Annual Profit</div><div class="stat-val ${pc}">${fmtK(annualProfit)}</div><div class="stat-sub">@ ${v.annualHours.toLocaleString()} hrs/yr</div></div>
+    <div class="stat"><div class="stat-label">Breakeven Hours</div><div class="stat-val">${Math.round(breakEven)}</div><div class="stat-sub">${(breakEven/52).toFixed(1)} hrs/wk</div></div>
+  `;
+
+  // Cost bars
+  const costs = [v.operatorLoaded, finance, fuel, maint, v.wearOther, ins];
+  const maxC = Math.max(...costs) * 1.1;
+  let bh = '';
+  costs.forEach((c,i) => {
+    const w = Math.min((c/maxC)*100, 100);
+    bh += `<div class="bar-row"><div class="bar-head"><span class="bar-name">${barLabels[i]}</span><span class="bar-val">${fmt(c)}/hr</span></div><div class="bar-track"><div class="bar-fill" style="width:${w}%;background:${barColors[i]}"></div></div></div>`;
+  });
+  $('#bars').innerHTML = bh;
+
+  // Summary
+  const mColor = margin >= 0 ? 'var(--green)' : 'var(--red)';
+  $('#summary').innerHTML = `
+    <div class="row-flex"><span style="color:#fff;font-size:13px;font-weight:700">Total Cost (wet)</span><span style="color:#fff;font-size:13px;font-weight:700">${fmt(totalWet)}/hr</span></div>
+    <div class="row-flex"><span style="color:var(--taupe);font-size:12px">Charge-out rate</span><span style="color:var(--taupe);font-size:12px">${fmt(v.chargeOut)}/hr</span></div>
+    <div class="row-flex" style="align-items:center"><span class="margin-big" style="color:${mColor}">Margin</span><span class="margin-big" style="color:${mColor}">${fmt(margin)}/hr</span></div>
+  `;
+
+  // Gauge
+  const gPct = Math.max(0, Math.min(marginPct, 50)) * 2;
+  const gColor = marginPct > 25 ? 'linear-gradient(90deg,#6dbf6d,#4a9e4a)' : marginPct > 10 ? 'linear-gradient(90deg,#d4a55a,#c08030)' : 'linear-gradient(90deg,#e05555,#c03030)';
+  $('#gauge').style.width = gPct + '%';
+  $('#gauge').style.background = gColor;
+  const gp = $('#gauge-pct');
+  gp.textContent = marginPct.toFixed(1) + '%';
+  gp.style.color = marginPct >= 0 ? '#aaa' : 'var(--red)';
+
+  // Table
+  $('#tbl-title').textContent = `Utilisation Scenarios @ $${v.chargeOut}/hr wet`;
+  let tb = '';
+  scenarios.forEach(hrs => {
+    const f = (monthlyRepayment*12)/hrs;
+    const m = v.maintenanceYr/hrs;
+    const i = v.insuranceYr/hrs;
+    const tot = fuel + v.operatorLoaded + f + m + i + v.wearOther;
+    const mg = v.chargeOut - tot;
+    const ap = mg * hrs;
+    const mp = (mg / v.chargeOut) * 100;
+    const hl = hrs === v.annualHours ? ' class="hl"' : '';
+    const mc2 = mg >= 0 ? 'color:var(--green)' : 'color:var(--red)';
+    const pc2 = ap >= 0 ? 'color:var(--green)' : 'color:var(--red)';
+    tb += `<tr${hl}><td>${hrs.toLocaleString()} hrs</td><td>${fmt(tot)}</td><td>${fmt(v.chargeOut)}</td><td style="${mc2};font-weight:700">${fmt(mg)}</td><td style="${pc2};font-weight:700">${fmtK(ap)}</td><td>${mp.toFixed(0)}%</td></tr>`;
+  });
+  $('#tbl-body').innerHTML = tb;
+}
+
+buildSliders();
+update();
+</script>
+</body>
+</html>
